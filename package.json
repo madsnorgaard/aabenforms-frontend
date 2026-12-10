@@ -19,11 +19,11 @@
     "test:a11y": "playwright test tests/e2e/a11y --project=chromium"
   },
   "dependencies": {
-    "@nuxtjs/i18n": "^10.6.0",
+    "@nuxtjs/i18n": "^10.7.0",
     "@pinia/nuxt": "^0.11.3",
-    "@vueuse/nuxt": "^15.0.0",
+    "@vueuse/nuxt": "^15.1.0",
     "dkfds": "11.3.0",
-    "nuxt": "4.6.4",
+    "nuxt": "4.7.1",
     "ofetch": "^1.4.0",
     "pinia": "^3.0.4",
     "vue": "^3.5.46",
@@ -54,7 +54,9 @@
       "serialize-javascript@<7.1.2": "^7.1.2",
       "seroval@<1.6.8": "^1.6.8",
       "node-forge@<1.4.1": "^1.4.1",
-      "@intlify/shared@>=11.1.10 <11.4.14": "^11.4.14"
+      "@intlify/shared@>=11.1.10 <11.4.14": "^11.4.14",
+      "tar@<8.0.2": "^8.1.7",
+      "ws@>=8.0.0 <8.23.0": "^8.23.2"
     },
     "auditConfig": {
       "ignoreGhsas": [
