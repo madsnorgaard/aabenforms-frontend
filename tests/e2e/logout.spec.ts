@@ -1,4 +1,4 @@
-import { execSync } from 'node:child_process'
+import { drush } from '../fixtures/backend'
 import { test, expect } from '../fixtures/test'
 import { expectSessionHiddenFromPage, sessionFromCookie } from '../fixtures/session'
 
@@ -26,7 +26,7 @@ test.describe('Logout - full auth', () => {
   test.setTimeout(120000)
 
   test('logout revokes the session and ends the IdP session', async ({ page, context, request }) => {
-    execSync('cd ../backend && ddev drush aabenforms:demo:seed-klage-case --reset 2>&1')
+    drush('aabenforms:demo:seed-klage-case --reset')
 
     await context.clearCookies()
     await page.goto('/demo/klage', { waitUntil: 'networkidle' })

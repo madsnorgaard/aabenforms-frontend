@@ -1,4 +1,4 @@
-import { execSync } from 'node:child_process'
+import { REMOTE, drush, drushValue } from '../fixtures/backend'
 import { test, expect } from '../fixtures/test'
 import AxeBuilder from '@axe-core/playwright'
 
@@ -44,9 +44,11 @@ test.describe('Klage med fuldmagt - full auth', () => {
   test.setTimeout(150000)
 
   test('mikkel appeals for birthe; receipt on paper to her, copy to him', async ({ page, context }) => {
-    const seed = execSync('cd ../backend && ddev drush aabenforms:demo:seed-klage-case --reset 2>&1').toString()
-    const caseId = seed.match(/(?:seeded (?:fresh )?case|merudgifter case:) #(\d+)/i)?.[1]
-    expect(caseId, seed).toBeTruthy()
+    const seed = drush('aabenforms:demo:seed-klage-case --reset')
+    // "Case #101 was spent; seeded fresh case #107": take the seeded one.
+    // In remote mode the deployed site must already hold an appealable case.
+    const caseId = seed?.match(/(?:seeded (?:fresh )?case|merudgifter case:) #(\d+)/i)?.[1]
+    if (!REMOTE) expect(caseId, seed ?? '').toBeTruthy()
 
     await context.clearCookies()
     await page.setViewportSize({ width: 1400, height: 900 })
@@ -65,7 +67,8 @@ test.describe('Klage med fuldmagt - full auth', () => {
     await expect(table.locator('tr[data-prefill-key="applicant_cpr"]')).toContainText('240348-XXXX')
     expect(await page.content()).not.toContain('2403482210')
     const values = await page.locator('.form-group-radio input[type="radio"]').evaluateAll((els) => els.map((e) => (e as HTMLInputElement).value))
-    expect(values).toContain(String(caseId))
+    if (caseId) expect(values).toContain(String(caseId))
+    else expect(values.length).toBeGreaterThan(0)
     await scan(page)
     if (SCREENSHOT_DIR) await page.screenshot({ path: `${SCREENSHOT_DIR}/klage-fuldmagt-step2.png`, fullPage: true })
 
@@ -88,10 +91,12 @@ test.describe('Klage med fuldmagt - full auth', () => {
     if (SCREENSHOT_DIR) await page.screenshot({ path: `${SCREENSHOT_DIR}/klage-fuldmagt-step5.png`, fullPage: true })
 
     // The backend: case appealed, Birthe the applicant, Mikkel the actor.
-    const status = execSync(`cd ../backend && ddev drush php:eval "echo \\Drupal::entityTypeManager()->getStorage('aabenforms_case')->load(${caseId})->get('status')->value;" 2>/dev/null`).toString().trim()
-    expect(status).toBe('paaklaget')
-    const basis = execSync(`cd ../backend && ddev drush sqlq "SELECT d.value FROM webform_submission_data d JOIN webform_submission s ON s.sid=d.sid WHERE s.webform_id='klage' AND d.name='representation_basis' ORDER BY s.sid DESC LIMIT 1" 2>/dev/null`).toString().trim()
-    expect(basis).toBe('fuldmagt')
+    if (caseId) {
+      const status = drushValue(`php:eval "echo \\Drupal::entityTypeManager()->getStorage('aabenforms_case')->load(${caseId})->get('status')->value;"`)
+      expect(status).toBe('paaklaget')
+      const basis = drushValue(`sqlq "SELECT d.value FROM webform_submission_data d JOIN webform_submission s ON s.sid=d.sid WHERE s.webform_id='klage' AND d.name='representation_basis' ORDER BY s.sid DESC LIMIT 1"`)
+      expect(basis).toBe('fuldmagt')
+    }
   })
 })
 

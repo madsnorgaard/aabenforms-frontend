@@ -49,6 +49,19 @@ Many test logins inside one minute can hit the backend's rate limits (#142). Cle
 cd ../backend && ddev drush sqlq "DELETE FROM flood WHERE event LIKE 'aabenforms%'"
 ```
 
+## Walking a deployed site
+
+`E2E_REMOTE=1` runs the same full-auth specs against a deployed site, where no drush is at hand: the specs skip their seeding and database checks and assert what a visitor sees. Every scenario submits its form, so this creates demo cases on that site.
+
+```bash
+E2E_REMOTE=1 E2E_FULL_AUTH=1 BASE_URL=https://aabenforms.dk API_BASE=https://api.aabenforms.dk \
+  pnpm exec playwright test tests/e2e/byggetilladelse-demo.spec.ts tests/e2e/demo-*.spec.ts tests/e2e/logout.spec.ts \
+  --project=chromium --workers=1
+```
+
+- Klage and klage med fuldmagt both spend Birthe's appealable case. Run `drush aabenforms:demo:seed-klage-case --reset` on the server between them and after the walk.
+- The skoleskift walk logs in as `skoleleder`; set `E2E_SKOLELEDER_PASSWORD` when it is not the demo default.
+
 ## What is covered
 
 | Area | Specs |
