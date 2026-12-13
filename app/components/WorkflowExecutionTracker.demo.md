@@ -26,23 +26,11 @@ A real-time workflow progress tracker component that displays the current status
 </template>
 ```
 
-### With Workflow ID
-
-```vue
-<template>
-  <WorkflowExecutionTracker
-    workflow-id="parking_permit"
-    :auto-refresh="true"
-  />
-</template>
-```
-
 ## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `executionId` | `string` | `undefined` | The workflow execution ID to track |
-| `workflowId` | `string` | `undefined` | Alternative: track by workflow ID |
 | `autoRefresh` | `boolean` | `true` | Enable auto-refresh while workflow is running |
 | `refreshInterval` | `number` | `2000` | Refresh interval in milliseconds |
 

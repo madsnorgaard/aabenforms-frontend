@@ -65,43 +65,6 @@ npx playwright test --grep "should complete full parking permit workflow"
 
 ## Test Suites
 
-### 1. Workflow Payment Component (5 tests)
-
-Tests the `WorkflowPayment.vue` component:
-
--  **Display payment component** - Verifies amount, currency display
--  **Process payment successfully** - Tests Nets Easy payment flow
--  **Handle payment errors** - Tests error states and messages
--  **Support MobilePay** - Tests alternative payment method
--  **Display payment receipt** - Tests receipt modal
-
-**Tested Features:**
-- Payment method selection (Nets Easy, MobilePay, Bank Transfer)
-- Card input validation
-- Payment processing
-- Success/failure states
-- Receipt generation
-- Error handling
-
-### 2. Appointment Picker Component (5 tests)
-
-Tests the `AppointmentPicker.vue` component:
-
--  **Display available slots** - Verifies calendar and slot rendering
--  **Filter slots by date** - Tests date selection
--  **Book selected slot** - Tests booking process
--  **Prevent double booking** - Tests slot locking
--  **Display slot duration** - Verifies time slot metadata
-
-**Tested Features:**
-- Calendar navigation
-- Slot availability display
-- Date filtering
-- Time slot selection
-- Booking confirmation
-- Double-booking prevention
-- Slot duration display
-
 ### 3. Workflow Execution Tracker (5 tests)
 
 Tests the `WorkflowExecutionTracker.vue` component:

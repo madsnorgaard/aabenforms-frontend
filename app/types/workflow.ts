@@ -48,11 +48,6 @@ export interface WorkflowTask {
   formData: Record<string, any>
 
   /**
-   * Workflow ID this task belongs to
-   */
-  workflowId: string
-
-  /**
    * Task creation timestamp
    */
   created: string
