@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from '../fixtures/test'
 import AxeBuilder from '@axe-core/playwright'
 
 /**
@@ -125,7 +125,7 @@ test.describe('Byggetilladelse demo - full auth', () => {
 
     // Step 3: the only typed field.
     await page.getByRole('button', { name: 'Fortsæt' }).click()
-    await expect(page.locator('ol.step-indicator li.current .step-title').first()).toHaveText('Det kun du ved')
+    await expect(page.locator('ol.step-indicator li.current .step-title').first()).toHaveText('Det skal du selv oplyse')
 
     // Validation goes to the DKFDS error summary (the declaration is ticked
     // first, since the submit button waits for it).

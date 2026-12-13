@@ -1,5 +1,5 @@
 import { execSync } from 'node:child_process'
-import { test, expect } from '@playwright/test'
+import { test, expect } from '../fixtures/test'
 import AxeBuilder from '@axe-core/playwright'
 
 /**
@@ -101,7 +101,7 @@ test.describe('Klage demo - full auth', () => {
 
     // Step 3: only the reason; validation, then axe.
     await page.getByRole('button', { name: 'Fortsæt' }).click()
-    await expect(currentStep(page)).toHaveText('Det kun du ved')
+    await expect(currentStep(page)).toHaveText('Det skal du selv oplyse')
     await expect(page.locator('textarea')).toHaveCount(1)
     await page.locator('input#erklaering').check()
     await page.getByRole('button', { name: /Indsend/i }).click()

@@ -1,4 +1,5 @@
-import { test, expect, type Page } from '@playwright/test'
+import { type Page } from '@playwright/test'
+import { test, expect } from '../fixtures/test'
 import { testUsers, type TestUser } from '../fixtures/test-helpers'
 import { expectSessionHiddenFromPage, sessionFromCookie } from '../fixtures/session'
 
@@ -50,7 +51,7 @@ async function loginThroughGate(page: Page, formId: string, user: TestUser): Pro
 test.describe('MitID gate - anonymous', () => {
   test('a MitID-gated form shows the login gate instead of its fields', async ({ page }) => {
     await openGate(page, 'address_change')
-    await expect(page.getByText('Denne ansøgning kræver, at du bekræfter din identitet med MitID')).toBeVisible()
+    await expect(page.getByText('Log ind med MitID, før du udfylder ansøgningen.')).toBeVisible()
     await expect(gateButton(page)).toBeVisible()
     await expect(page.locator('.form-fields')).toHaveCount(0)
     await expect(page.locator('main input:not([type="hidden"])')).toHaveCount(0)

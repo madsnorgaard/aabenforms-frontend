@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from '../fixtures/test'
 import AxeBuilder from '@axe-core/playwright'
 
 /**
@@ -50,7 +50,7 @@ async function fillAndSubmit(page: any, amount: string) {
   if (await page.getByRole('button', { name: 'Fortsæt' }).isVisible()) {
     await page.getByRole('button', { name: 'Fortsæt' }).click()
   }
-  await expect(currentStep(page)).toHaveText('Det kun du ved')
+  await expect(currentStep(page)).toHaveText('Det skal du selv oplyse')
   await page.locator('textarea').fill('Autisme. Behov for specialkost, ekstra transport til behandling og slid på tøj.')
   await page.getByLabel(/Anslåede nødvendige merudgifter/).fill(amount)
   await page.locator('input#erklaering').check()
@@ -102,8 +102,8 @@ test.describe('Merudgifter demo - full auth', () => {
 
     // Step 3: validation, then axe.
     await page.getByRole('button', { name: 'Fortsæt' }).click()
-    await expect(currentStep(page)).toHaveText('Det kun du ved')
-    await expect(page.locator('#demo-merudgifter-maanedlig_merudgift-hint')).toContainText('1.000 kr./md.')
+    await expect(currentStep(page)).toHaveText('Det skal du selv oplyse')
+    await expect(page.locator('#demo-merudgifter-maanedlig_merudgift-hint')).toContainText('1.000 kr. om måneden')
     await page.locator('input#erklaering').check()
     await page.getByRole('button', { name: /Indsend ansøgning/i }).click()
     await expect(page.locator('[data-module="error-summary"] a')).toHaveCount(2)

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from '../fixtures/test'
 import AxeBuilder from '@axe-core/playwright'
 
 /**
@@ -84,7 +84,7 @@ test.describe('Sygedagpenge demo - full auth', () => {
     for (const key of ['employer_name', 'employer_cvr', 'employment_history', 'first_sick_day']) {
       await expect(table.locator(`tr[data-prefill-key="${key}"] .badge`)).toHaveText('DEMO')
     }
-    await expect(page.getByText('Sygedagpengeloven §32').first()).toBeAttached()
+    await expect(page.getByText(/Sygedagpengeloven §\s?32/).first()).toBeAttached()
     // Pay is never sent to the browser.
     await expect(page.getByText('31.500')).toHaveCount(0)
     await scan(page)
@@ -92,7 +92,7 @@ test.describe('Sygedagpenge demo - full auth', () => {
 
     // Step 3: only what the registers do not know; validation, then axe.
     await page.getByRole('button', { name: 'Fortsæt' }).click()
-    await expect(currentStep(page)).toHaveText('Det kun du ved')
+    await expect(currentStep(page)).toHaveText('Det skal du selv oplyse')
     await expect(page.getByText('Du skal ikke oplyse en diagnose.').first()).toBeVisible()
     await page.locator('input#erklaering').check()
     await page.getByRole('button', { name: /Indsend/i }).click()

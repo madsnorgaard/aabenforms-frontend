@@ -36,16 +36,20 @@ export async function expectSessionHiddenFromPage(page: Page): Promise<void> {
 }
 
 /**
- * Records every response the page receives whose body contains a session
- * id. Call the returned function at the end and expect an empty list.
+ * Records every request the page makes with a session id in its URL, and
+ * every response it receives with one in the body. Call the returned
+ * function at the end and expect an empty list.
  */
-export function watchResponsesForSessionIds(page: Page): () => string[] {
+export function watchTrafficForSessionIds(page: Page): () => string[] {
   const leaks: string[] = []
+  page.on('request', (req) => {
+    if (SESSION_ID_PATTERN.test(decodeURIComponent(req.url()))) leaks.push(`request ${req.url()}`)
+  })
   page.on('response', async (res) => {
     const type = res.headers()['content-type'] ?? ''
     if (!/json|text|javascript/.test(type)) return
     try {
-      if (SESSION_ID_PATTERN.test(await res.text())) leaks.push(res.url())
+      if (SESSION_ID_PATTERN.test(await res.text())) leaks.push(`response ${res.url()}`)
     }
     catch {
       // Redirects and aborted requests have no body.
