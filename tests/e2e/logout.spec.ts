@@ -1,6 +1,6 @@
 import { execSync } from 'node:child_process'
-import { test, expect } from '@playwright/test'
-import { expectSessionHiddenFromPage, sessionFromCookie, watchResponsesForSessionIds } from '../fixtures/session'
+import { test, expect } from '../fixtures/test'
+import { expectSessionHiddenFromPage, sessionFromCookie } from '../fixtures/session'
 
 /**
  * Logout ends the MitID session everywhere (security fix).
@@ -29,7 +29,6 @@ test.describe('Logout - full auth', () => {
     execSync('cd ../backend && ddev drush aabenforms:demo:seed-klage-case --reset 2>&1')
 
     await context.clearCookies()
-    const leakedResponses = watchResponsesForSessionIds(page)
     await page.goto('/demo/klage', { waitUntil: 'networkidle' })
 
     // Mikkel signs in on Birthe's scenario: the button suggests Birthe, he
@@ -79,6 +78,5 @@ test.describe('Logout - full auth', () => {
     await expect(page.locator('.form-group-radio input[type="radio"]:not(:disabled)').first()).toBeVisible()
     await expectSessionHiddenFromPage(page)
     // No response the browser received carried a session id.
-    expect(leakedResponses()).toEqual([])
   })
 })

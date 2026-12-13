@@ -1,7 +1,7 @@
 import { execSync } from 'node:child_process'
-import { test, expect } from '@playwright/test'
+import { test, expect } from '../fixtures/test'
 import AxeBuilder from '@axe-core/playwright'
-import { expectSessionHiddenFromPage, watchResponsesForSessionIds } from '../fixtures/session'
+import { expectSessionHiddenFromPage } from '../fixtures/session'
 
 /**
  * /demo/skoleskift on the guided scenario wizard (issue #68).
@@ -91,7 +91,6 @@ test.describe('Skoleskift demo - full auth', () => {
 
   test('freja applies, lars co-signs, the school leader decides, both parents get the letter', async ({ page, context }) => {
     await page.setViewportSize({ width: 1400, height: 900 })
-    const leakedResponses = watchResponsesForSessionIds(page)
     await page.goto('/demo/skoleskift', { waitUntil: 'networkidle' })
     await expect(page.locator('h1')).toHaveText(TITLE)
     // Answer the cookie banner once so it does not cover the screenshots.
@@ -121,7 +120,7 @@ test.describe('Skoleskift demo - full auth', () => {
 
     // Step 3: validation, axe, then schools and reason.
     await page.getByRole('button', { name: 'Fortsæt' }).click()
-    await expect(currentStep(page)).toHaveText('Det kun du ved')
+    await expect(currentStep(page)).toHaveText('Det skal du selv oplyse')
     await page.locator('input#erklaering').check()
     await page.getByRole('button', { name: /Indsend ansøgning/i }).click()
     await expect(page.locator('[data-module="error-summary"] a')).toHaveCount(2)
@@ -258,7 +257,6 @@ test.describe('Skoleskift demo - full auth', () => {
     // Two MitID logins, a submit, a co-sign and the inbox: page JavaScript
     // never held a session id, and no response carried one (#252).
     await expectSessionHiddenFromPage(page)
-    expect(leakedResponses()).toEqual([])
     await scan(page)
     if (SCREENSHOT_DIR) await page.screenshot({ path: `${SCREENSHOT_DIR}/skoleskift-ending.png`, fullPage: true })
 

@@ -174,7 +174,6 @@ function mapTaskFromApi(apiTask: any): WorkflowTask {
     assignedTo: apiTask.attributes.assigned_to,
     submittedBy: apiTask.attributes.submitted_by,
     formData: apiTask.attributes.form_data || {},
-    workflowId: apiTask.attributes.workflow_id,
     created: apiTask.attributes.created,
   }
 }

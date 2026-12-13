@@ -6,13 +6,18 @@ Playwright runs against a **production build** of the frontend, never the Nuxt d
 
 `.github/workflows/quality.yml` runs two jobs:
 
-- **dependency audit:** `pnpm audit --prod --audit-level=high`. Advisories without a usable fix are listed in `package.json` under `pnpm.auditConfig.ignoreGhsas`. None of them ships in `.output`: they come from `@nuxt/devtools` (simple-git), the dev server (node-forge) and build tooling (braces). Re-check the list after each framework upgrade; the Nuxt 4 move (#98) took `@nuxtjs/i18n` to 10 and vue-i18n to 11, which closed the vue-i18n advisory the list used to carry.
+- **dependency audit:** `pnpm audit --prod --audit-level=high`. Advisories without a usable fix are listed in `package.json` under `pnpm.auditConfig.ignoreGhsas`. One is left: GHSA-vfj7-8cjw-p6xm in `braces`, which Nitro's build tooling pulls in through `globby`; it does not ship in `.output`. Re-check the list after each framework upgrade. The Nuxt 4 move (#98) took `@nuxtjs/i18n` to 10 and vue-i18n to 11, which closed the vue-i18n advisory, and the simple-git and node-forge entries went when those packages left the tree or were patched.
+- **translations as HTML:** `pnpm run lint:v-html` fails when a template puts `$t()` output in `v-html`.
 - **e2e smoke + axe:**
   - builds with `NUXT_SKIP_PRERENDER=1`, starts `node .output/server/index.mjs`, and runs the smoke specs and the axe suite (`tests/e2e/a11y`, WCAG 2.0 and 2.1 A + AA) in Chromium;
   - runs with no backend and no mock MitID, so the specs that need a logged-in persona skip themselves (`E2E_FULL_AUTH`);
+  - runs `session-contract.spec.ts` against a stub backend the spec starts on `E2E_STUB_BACKEND`: cookie attributes, no session id in any response, the id sent to Drupal as a Bearer token only, a client `workflow_id` replaced, cross-site posts refused;
+  - every demo spec imports `test` from `tests/fixtures/test.ts`, which fails a test when a request URL or a response body carries a session id;
   - uploads `test-results/` on failure.
 
 `build-check.yml` also builds the production Docker image.
+
+`deploy.yml` runs when Quality finishes green on main, so a red audit, build or e2e run does not reach production.
 
 ## Locally, with the full backend (DDEV)
 
@@ -45,7 +50,7 @@ cd ../backend && ddev drush sqlq "DELETE FROM flood WHERE event LIKE 'aabenforms
 |---|---|
 | Front page, cookie banner, accessibility statement | `landing.spec.ts`, `cookies.spec.ts`, `a11y/` |
 | Demo hub and every scenario | `demo-hub.spec.ts`, `byggetilladelse-demo.spec.ts`, `demo-*.spec.ts` |
-| Logout, session handling | `logout.spec.ts` |
+| Logout, session handling | `logout.spec.ts`, `session-contract.spec.ts` |
 | Backend API contracts (protected forms refuse anonymous submits) | `workflows.spec.ts`, `specs/` |
 | Caseworker inbox | `cases-inbox.spec.ts` |
 | Screenshots for presentation material | `pitch-screens.spec.ts`, `school-family-*.spec.ts` |

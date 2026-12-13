@@ -48,26 +48,14 @@ The `WorkflowExecutionTracker.vue` component provides a visually clear and reass
 </template>
 ```
 
-### 3. Track by Workflow ID
-
-```vue
-<template>
-  <WorkflowExecutionTracker
-    workflow-id="parking_permit"
-  />
-</template>
-```
-
 ## Props
 
 | Prop | Type | Default | Required | Description |
 |------|------|---------|----------|-------------|
 | `executionId` | String | `undefined` | No* | Unique execution ID to track |
-| `workflowId` | String | `undefined` | No* | Alternative: track by workflow ID |
 | `autoRefresh` | Boolean | `true` | No | Enable auto-refresh while running |
 | `refreshInterval` | Number | `2000` | No | Refresh interval in milliseconds |
 
-*Either `executionId` or `workflowId` must be provided.
 
 ## Features
 
@@ -123,10 +111,6 @@ The component automatically polls the API every 2 seconds (configurable) while t
 ### Expected Endpoint
 
 `GET /api/workflow/execution/{executionId}/status`
-
-or
-
-`GET /api/workflow/execution/status?workflow_id={workflowId}`
 
 ### Response Format
 

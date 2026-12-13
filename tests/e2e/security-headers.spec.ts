@@ -73,6 +73,22 @@ test.describe('security headers', () => {
     expect(cspConsoleErrors).toEqual([])
   })
 
+  test('form pages are rendered per request, not served from a shared cache', async ({ request }) => {
+    // Nitro's route cache stores the first render's headers, so a cached
+    // form page would hand one visitor's Set-Cookie to the next.
+    const response = await request.get('/forms/contact_form')
+    expect(response.headers()['cache-control'] ?? '').not.toMatch(/s-maxage|stale-while-revalidate/)
+  })
+
+  test('www answers with a permanent redirect to the bare host', async ({ request, baseURL }) => {
+    // Over TLS the Host header must match the certificate, so this runs
+    // against a plain-HTTP server (CI) only.
+    test.skip(!baseURL?.startsWith('http://'), 'needs a plain-HTTP BASE_URL')
+    const response = await request.get('/demo?x=1', { headers: { host: 'www.aabenforms.test' }, maxRedirects: 0 })
+    expect(response.status()).toBe(308)
+    expect(response.headers()['location']).toBe('https://aabenforms.test/demo?x=1')
+  })
+
   test('the session routes are never cached', async ({ request }) => {
     const response = await request.get('/api/session/me')
     expect(response.headers()['cache-control']).toContain('no-store')

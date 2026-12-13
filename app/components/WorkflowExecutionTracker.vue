@@ -225,8 +225,7 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 
 // Props
 const props = withDefaults(defineProps<{
-  executionId?: string
-  workflowId?: string
+  executionId: string
   autoRefresh?: boolean
   refreshInterval?: number
 }>(), {
@@ -315,12 +314,7 @@ async function fetchStatus() {
   try {
     error.value = null
 
-    // Build API endpoint
-    const endpoint = props.executionId
-      ? `workflow/execution/${props.executionId}/status`
-      : `workflow/execution/status?workflow_id=${props.workflowId}`
-
-    const response = await fetchResource(endpoint)
+    const response = await fetchResource(`workflow/execution/${encodeURIComponent(props.executionId)}/status`)
 
     if (response.data) {
       const data = response.data
@@ -328,7 +322,7 @@ async function fetchStatus() {
       // Map API response to execution object
       execution.value = {
         id: data.id || data.attributes?.execution_id || 'unknown',
-        workflowId: data.attributes?.workflow_id || props.workflowId || '',
+        workflowId: data.attributes?.workflow_id || '',
         status: data.attributes?.status || 'running',
         submittedAt: data.attributes?.submitted_at || data.attributes?.created || new Date().toISOString(),
         completedAt: data.attributes?.completed_at,
