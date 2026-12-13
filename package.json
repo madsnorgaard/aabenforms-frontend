@@ -16,7 +16,8 @@
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:headed": "playwright test --headed",
     "test:e2e:debug": "playwright test --debug",
-    "test:a11y": "playwright test tests/e2e/a11y --project=chromium"
+    "test:a11y": "playwright test tests/e2e/a11y --project=chromium",
+    "lint:v-html": "node scripts/check-v-html.mjs"
   },
   "dependencies": {
     "@nuxtjs/i18n": "^10.7.0",
@@ -60,12 +61,7 @@
     },
     "auditConfig": {
       "ignoreGhsas": [
-        "GHSA-86w9-cpqp-85rv",
-        "GHSA-vfj7-8cjw-p6xm",
-        "GHSA-v5rq-49vh-5v5c",
-        "GHSA-x6jw-m9v5-85vh",
-        "GHSA-g4wm-2vf7-vfgr",
-        "GHSA-858h-whjf-mvg5"
+        "GHSA-vfj7-8cjw-p6xm"
       ]
     }
   }

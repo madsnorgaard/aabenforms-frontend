@@ -1,7 +1,12 @@
 name: Deploy to Production
 
+# Production follows a green Quality run on main (audit, build, e2e smoke and
+# axe), not the push itself, so a red check never ships. A manual dispatch
+# deploys main as it is.
 on:
-  push:
+  workflow_run:
+    workflows: [Quality]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
     inputs:
@@ -12,6 +17,9 @@ on:
 
 jobs:
   trigger-deploy:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     steps:
       - name: Trigger deployment
