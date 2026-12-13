@@ -76,6 +76,22 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32.png' },
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon-180.png' },
         { rel: 'manifest', href: '/manifest.webmanifest' },
+        // The four IBM Plex Sans files every page uses, fetched alongside the
+        // stylesheet so text does not reflow when they swap in (CLS). The
+        // URLs match what DKFDS's @font-face rules resolve to; Regular is
+        // .woff because DKFDS lists it before .woff2 for that weight.
+        ...[
+          ['woff/IBMPlexSans-Regular.woff', 'font/woff'],
+          ['woff2/IBMPlexSans-Medium.woff2', 'font/woff2'],
+          ['woff2/IBMPlexSans-SemiBold.woff2', 'font/woff2'],
+          ['woff2/IBMPlexSans-Bold.woff2', 'font/woff2'],
+        ].map(([file, type]) => ({
+          rel: 'preload',
+          as: 'font' as const,
+          type,
+          href: `/dkfds/fonts/IBMPlexSans/complete/${file}`,
+          crossorigin: 'anonymous' as const,
+        })),
       ],
     },
   },
