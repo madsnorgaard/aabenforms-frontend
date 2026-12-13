@@ -12,6 +12,11 @@ Playwright runs against a **production build** of the frontend, never the Nuxt d
   - runs with no backend and no mock MitID, so the specs that need a logged-in persona skip themselves (`E2E_FULL_AUTH`);
   - uploads `test-results/` on failure.
 
+- **performance budget:**
+  - `pnpm run budget:bundle` compares the gzip size of the built client bundle with `performance-budget.json` (the measured size plus 10 percent). Raise a budget only in the change that needs it, with the reason.
+  - `pnpm run budget:lighthouse` runs Lighthouse CI (`lighthouserc.json`) on the landing page, the demo hub, two scenarios and the contact page, three runs each, and fails on a median performance score under 80, LCP over 2.5 s or CLS over 0.1. Reports are uploaded as the `lighthouse-reports` artifact.
+  - Locally the DDEV router owns port 3000, so start the build on another port and pass the URLs: `PORT=3077 node .output/server/index.mjs`, then `pnpm run budget:lighthouse --collect.url=http://127.0.0.1:3077/`.
+
 `build-check.yml` also builds the production Docker image.
 
 ## Locally, with the full backend (DDEV)

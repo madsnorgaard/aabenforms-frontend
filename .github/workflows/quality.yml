@@ -77,3 +77,38 @@ jobs:
           name: playwright-results
           path: test-results/
           retention-days: 7
+
+  performance:
+    name: performance budget
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NUXT_SKIP_PRERENDER: '1'
+      NUXT_PUBLIC_DEMO_BYGGETILLADELSE_ENABLED: 'true'
+      # No backend in CI: the measured pages render without it.
+      API_BASE_URL: http://127.0.0.1:9
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
+      # Gzip size of the client bundle against performance-budget.json
+      # (measured size plus 10 percent).
+      - run: pnpm run budget:bundle
+      - name: Start the production server
+        run: |
+          PORT=3000 HOST=127.0.0.1 node .output/server/index.mjs > server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:3000/ >/dev/null && exit 0; sleep 1; done
+          cat server.log; exit 1
+      # Lighthouse, median of three runs per page (lighthouserc.json):
+      # performance score >= 80, LCP <= 2.5 s, CLS <= 0.1.
+      - run: pnpm run budget:lighthouse
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: lighthouse-reports/
+          retention-days: 14
