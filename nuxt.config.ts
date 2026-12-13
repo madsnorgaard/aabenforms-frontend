@@ -110,6 +110,9 @@ export default defineNuxtConfig({
       apiBase: process.env.API_BASE_URL || 'https://aabenforms.ddev.site',
       mitidEnabled: process.env.NUXT_PUBLIC_MITID_ENABLED !== 'false',
       demoByggetilladelseEnabled: process.env.NUXT_PUBLIC_DEMO_BYGGETILLADELSE_ENABLED === 'true',
+      // The citizen's data-subject-rights page (/mine-oplysninger). Off until
+      // the backend's /api/privacy/* endpoints are deployed.
+      privacyPortalEnabled: process.env.NUXT_PUBLIC_PRIVACY_PORTAL_ENABLED === 'true',
       // URL of a statistics script. Empty (default) = none. When set it is
       // injected by plugins/consent.client.ts only after cookie acceptance.
       analyticsScript: process.env.NUXT_PUBLIC_ANALYTICS_SCRIPT || ''

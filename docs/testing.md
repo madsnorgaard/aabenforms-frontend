@@ -56,6 +56,7 @@ cd ../backend && ddev drush sqlq "DELETE FROM flood WHERE event LIKE 'aabenforms
 | Front page, cookie banner, accessibility statement | `landing.spec.ts`, `cookies.spec.ts`, `a11y/` |
 | Demo hub and every scenario | `demo-hub.spec.ts`, `byggetilladelse-demo.spec.ts`, `demo-*.spec.ts` |
 | Logout, session handling | `logout.spec.ts`, `session-contract.spec.ts` |
+| Citizen's own data, /mine-oplysninger (stub backend, needs `NUXT_PUBLIC_PRIVACY_PORTAL_ENABLED=true`) | `privacy-portal.spec.ts`, `session-contract.spec.ts` |
 | Backend API contracts (protected forms refuse anonymous submits) | `workflows.spec.ts`, `specs/` |
 | Caseworker inbox | `cases-inbox.spec.ts` |
 | Screenshots for presentation material | `pitch-screens.spec.ts`, `school-family-*.spec.ts` |

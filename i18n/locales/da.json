@@ -1347,6 +1347,73 @@
       "resetDone": "Dit valg er nulstillet. Banneret vises igen nederst på siden, så du kan vælge på ny."
     }
   },
+  "privacy": {
+    "title": "Dine oplysninger",
+    "lead": "Her kan du se, hvad vi har registreret om dig. Du kan hente en kopi og bede om at få en sag slettet.",
+    "loading": "Henter dine oplysninger ...",
+    "login": {
+      "heading": "Log ind for at se dine oplysninger",
+      "body": "Vi viser kun dine egne oplysninger. Derfor skal du logge ind med MitID først.",
+      "cta": "Log ind med MitID"
+    },
+    "loadError": {
+      "heading": "Vi kunne ikke hente dine oplysninger",
+      "body": "Prøv igen om lidt."
+    },
+    "cases": {
+      "heading": "Dine sager",
+      "empty": "Vi har ingen sager registreret om dig.",
+      "case": "Sag",
+      "status": "Status",
+      "decision": "Afgørelse",
+      "deadline": "Klagefrist",
+      "action": "Sletning",
+      "none": "Ingen",
+      "erase": "Bed om sletning",
+      "eraseLabel": "Bed om sletning af sag {id}"
+    },
+    "lookups": {
+      "heading": "Opslag om dig",
+      "intro": "Hver gang vi har hentet oplysninger om dig i et register, står det her.",
+      "empty": "Vi har ikke slået dig op i nogen registre.",
+      "time": "Tidspunkt",
+      "register": "Register",
+      "purpose": "Formål",
+      "legalBasis": "Lovgrundlag"
+    },
+    "copy": {
+      "heading": "Få en kopi",
+      "body": "Du har ret til en kopi af de oplysninger, vi behandler om dig (databeskyttelsesforordningen artikel 15, stk. 3). Kopien er en JSON-fil, som andre systemer kan læse.",
+      "note": "Retten til dataportabilitet (artikel 20) gælder ikke for kommunens sagsbehandling, fordi den er myndighedsudøvelse. Derfor får du kopien efter artikel 15.",
+      "cta": "Hent en kopi",
+      "error": "Vi kunne ikke lave kopien. Prøv igen om lidt."
+    },
+    "erasure": {
+      "confirm": {
+        "heading": "Vil du bede om at få sag {id} slettet?",
+        "body": "Hvis sagen må slettes, sletter vi den med det samme. Det kan ikke fortrydes.",
+        "yes": "Ja, bed om sletning",
+        "no": "Fortryd"
+      },
+      "purged": {
+        "heading": "Sag {id} er slettet",
+        "body": "Vi har slettet sagen og de oplysninger, du sendte ind til den."
+      },
+      "refused": {
+        "heading": "Vi kan ikke slette sag {id} nu",
+        "basis": "Kommunen har pligt til at opbevare oplysningerne så længe (databeskyttelsesforordningen artikel 17, stk. 3, litra b).",
+        "complaint": "Du kan klage over afslaget til Datatilsynet på",
+        "reasons": {
+          "open": "Sagen er ikke afsluttet. Vi skal bruge oplysningerne til at behandle den.",
+          "pending_decision": "Sagen venter på en afgørelse. Vi skal bruge oplysningerne til at træffe den.",
+          "unjournalised": "Sagen er afsluttet, men endnu ikke journaliseret. Kommunen skal journalisere den, før vores kopi må slettes.",
+          "legal_hold": "Sagen skal opbevares på grund af et påbud og må ikke slettes nu."
+        }
+      },
+      "notFound": "Vi kunne ikke finde sagen. Den kan allerede være slettet.",
+      "error": "Vi kunne ikke behandle din anmodning. Prøv igen om lidt."
+    }
+  },
   "seo": {
     "description": "Åben kildekode til digital selvbetjening i danske kommuner. Borgeren logger ind med MitID, og det, kommunen allerede ved, bliver hentet i stedet for at blive spurgt om igen."
   }
