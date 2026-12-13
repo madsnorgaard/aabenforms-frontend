@@ -26,7 +26,10 @@
             {{ $t('demo.wizard.login.switchingPersona', { name: config.persona.name }) }}
           </div>
 
-          <div v-else-if="authLoading || (pendingLogin && !isAuthenticated && !authSettled && !redirecting)" class="demo-wizard__loading" role="status">
+          <!-- Only on the way back from a login. On a plain page load the
+               session check runs behind the login card (button disabled), so
+               the card is not swapped for a spinner and back (layout shift). -->
+          <div v-else-if="pendingLogin && !isAuthenticated && (authLoading || (!authSettled && !redirecting))" class="demo-wizard__loading" role="status">
             <span class="spinner spinner-small" aria-hidden="true" />
             {{ $t('demo.byggetilladelse.auth.callbackProcessing') }}
           </div>
@@ -39,7 +42,7 @@
               :name="config.persona.name"
               :story="$t(config.storyKey)"
               :password="config.persona.password"
-              :disabled="redirecting"
+              :disabled="redirecting || authLoading"
               @login="onLoginClick"
             />
             <p class="demo-wizard__runtime mt-3">{{ $t('demo.byggetilladelse.kickoff.runtime') }}</p>

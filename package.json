@@ -12,6 +12,8 @@
     "analyze": "nuxt build --analyze",
     "performance": "./run-performance-audit.sh",
     "lighthouse": "lighthouse http://localhost:3000 --view",
+    "budget:bundle": "node scripts/check-bundle-budget.mjs",
+    "budget:lighthouse": "pnpm dlx @lhci/cli@0.17.0 autorun --config=lighthouserc.json",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:headed": "playwright test --headed",

@@ -15,6 +15,11 @@ Playwright runs against a **production build** of the frontend, never the Nuxt d
   - every demo spec imports `test` from `tests/fixtures/test.ts`, which fails a test when a request URL or a response body carries a session id;
   - uploads `test-results/` on failure.
 
+- **performance budget:**
+  - `pnpm run budget:bundle` compares the gzip size of the built client bundle with `performance-budget.json` (the measured size plus 10 percent). Raise a budget only in the change that needs it, with the reason.
+  - `pnpm run budget:lighthouse` runs Lighthouse CI (`lighthouserc.json`) on the landing page, the demo hub, two scenarios and the contact page, three runs each, and fails on a median performance score under 80, LCP over 2.5 s or CLS over 0.1. Reports are uploaded as the `lighthouse-reports` artifact.
+  - Locally the DDEV router owns port 3000, so start the build on another port and pass the URLs: `PORT=3077 node .output/server/index.mjs`, then `pnpm run budget:lighthouse --collect.url=http://127.0.0.1:3077/`. Under WSL, set `TMPDIR=/tmp` for that command, or Chrome's launcher leaves `C:\Users\...` profile folders in the working directory.
+
 `build-check.yml` also builds the production Docker image.
 
 `deploy.yml` runs when Quality finishes green on main, so a red audit, build or e2e run does not reach production.
