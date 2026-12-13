@@ -11,8 +11,8 @@
  * injects after cookie consent, when one is configured.
  *
  * The hook only runs for pages rendered on the server, which is why
- * nuxt.config.ts serves pages with stale-while-revalidate instead of
- * prerendering them at build time.
+ * nuxt.config.ts renders every page per request instead of prerendering
+ * them at build time.
  */
 import { createHash } from 'node:crypto'
 

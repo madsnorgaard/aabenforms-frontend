@@ -149,8 +149,8 @@ export default defineNuxtConfig({
     // cache, because a cached response would replay the first visitor's
     // i18n_redirected cookie to everyone.
 
-    // The MitID callback depends on ?session=...; a prerendered copy hydrates with a
-    // query-less page route and stalls the login flow.
+    // The MitID callback reads the one-time ?code=...; a prerendered copy
+    // hydrates with a query-less page route and stalls the login flow.
     '/auth/callback': { prerender: false },
     '/en/auth/callback': { prerender: false },
 
@@ -159,8 +159,8 @@ export default defineNuxtConfig({
     '/api/adressevaelger/**': { cors: true, headers: { 'cache-control': 'no-cache' } },
     '/api/session/**': { headers: { 'cache-control': 'no-store, private' } },
 
-    // Form pages - SSR with short cache
-    '/forms/**': { swr: 3600 },
+    // Form pages are rendered per request, like the landing page: Nitro's
+    // route cache stores the first render's headers, Set-Cookie included.
 
     // Workflow pages - SSR, no cache (user-specific data)
     '/workflows/**': { ssr: true },
