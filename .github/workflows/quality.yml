@@ -55,6 +55,9 @@ jobs:
       # session contract spec starts for its own tests.
       API_BASE_URL: http://127.0.0.1:9911
       E2E_STUB_BACKEND: http://127.0.0.1:9911
+      # Off in production until the backend endpoints exist; on here so the
+      # page and its routes are tested against the stub.
+      NUXT_PUBLIC_PRIVACY_PORTAL_ENABLED: 'true'
       BASE_URL: http://127.0.0.1:3000
     steps:
       - uses: actions/checkout@v7
@@ -76,7 +79,7 @@ jobs:
           tests/e2e/a11y tests/e2e/cookies.spec.ts tests/e2e/landing.spec.ts tests/e2e/demo-hub.spec.ts
           tests/e2e/byggetilladelse-demo.spec.ts tests/e2e/demo-merudgifter.spec.ts tests/e2e/demo-skoleskift.spec.ts
           tests/e2e/demo-klage.spec.ts tests/e2e/demo-klage-fuldmagt.spec.ts tests/e2e/demo-sygedagpenge.spec.ts
-          tests/e2e/security-headers.spec.ts tests/e2e/session-contract.spec.ts
+          tests/e2e/security-headers.spec.ts tests/e2e/session-contract.spec.ts tests/e2e/privacy-portal.spec.ts
           --project=chromium --workers=1 --reporter=line
       - uses: actions/upload-artifact@v7
         if: failure()

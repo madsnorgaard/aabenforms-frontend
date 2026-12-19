@@ -1347,6 +1347,73 @@
       "resetDone": "Your choice has been cleared. The banner is shown again at the bottom of the page so you can choose anew."
     }
   },
+  "privacy": {
+    "title": "Your data",
+    "lead": "Here you can see what we have registered about you. You can download a copy and ask to have a case erased.",
+    "loading": "Fetching your data ...",
+    "login": {
+      "heading": "Log in to see your data",
+      "body": "We only show your own data, so you need to log in with MitID first.",
+      "cta": "Log in with MitID"
+    },
+    "loadError": {
+      "heading": "We could not fetch your data",
+      "body": "Try again in a moment."
+    },
+    "cases": {
+      "heading": "Your cases",
+      "empty": "We have no cases registered about you.",
+      "case": "Case",
+      "status": "Status",
+      "decision": "Decision",
+      "deadline": "Appeal deadline",
+      "action": "Erasure",
+      "none": "None",
+      "erase": "Ask for erasure",
+      "eraseLabel": "Ask for erasure of case {id}"
+    },
+    "lookups": {
+      "heading": "Lookups about you",
+      "intro": "Every time we have fetched data about you from a register, it is listed here.",
+      "empty": "We have not looked you up in any register.",
+      "time": "Time",
+      "register": "Register",
+      "purpose": "Purpose",
+      "legalBasis": "Legal basis"
+    },
+    "copy": {
+      "heading": "Get a copy",
+      "body": "You have the right to a copy of the data we process about you (General Data Protection Regulation, Article 15(3)). The copy is a JSON file that other systems can read.",
+      "note": "The right to data portability (Article 20) does not apply to the municipality's case handling, because it is the exercise of official authority. That is why you get the copy under Article 15.",
+      "cta": "Download a copy",
+      "error": "We could not make the copy. Try again in a moment."
+    },
+    "erasure": {
+      "confirm": {
+        "heading": "Do you want to ask to have case {id} erased?",
+        "body": "If the case may be erased, we erase it at once. This cannot be undone.",
+        "yes": "Yes, ask for erasure",
+        "no": "Cancel"
+      },
+      "purged": {
+        "heading": "Case {id} is erased",
+        "body": "We have erased the case and the data you submitted for it."
+      },
+      "refused": {
+        "heading": "We cannot erase case {id} now",
+        "basis": "The municipality is obliged to keep the data for this long (General Data Protection Regulation, Article 17(3)(b)).",
+        "complaint": "You can complain about the refusal to the Danish Data Protection Agency at",
+        "reasons": {
+          "open": "The case is not closed. We need the data to handle it.",
+          "pending_decision": "The case is waiting for a decision. We need the data to make it.",
+          "unjournalised": "The case is closed but not yet journalised. The municipality must journalise it before our copy may be erased.",
+          "legal_hold": "The case must be kept because of a preservation order and cannot be erased now."
+        }
+      },
+      "notFound": "We could not find the case. It may already be erased.",
+      "error": "We could not process your request. Try again in a moment."
+    }
+  },
   "seo": {
     "description": "Open-source digital self-service for Danish municipalities. Citizens log in with MitID, and what the municipality already knows is fetched instead of asked again."
   }
