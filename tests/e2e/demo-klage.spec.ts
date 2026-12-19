@@ -1,4 +1,4 @@
-import { execSync } from 'node:child_process'
+import { REMOTE, drush, drushValue } from '../fixtures/backend'
 import { test, expect } from '../fixtures/test'
 import AxeBuilder from '@axe-core/playwright'
 
@@ -59,10 +59,11 @@ test.describe('Klage demo - full auth', () => {
 
   test('birthe appeals her afslag; the case becomes Påklaget', async ({ page, context }) => {
     // A fresh appealable case (only created when none is appealable).
-    const seed = execSync('cd ../backend && ddev drush aabenforms:demo:seed-klage-case --reset 2>&1').toString()
+    const seed = drush('aabenforms:demo:seed-klage-case --reset')
     // "Case #101 was spent; seeded fresh case #107": take the seeded one.
-    const caseId = seed.match(/(?:seeded (?:fresh )?case|merudgifter case:) #(\d+)/i)?.[1]
-    expect(caseId, seed).toBeTruthy()
+    // In remote mode the deployed site must already hold an appealable case.
+    const caseId = seed?.match(/(?:seeded (?:fresh )?case|merudgifter case:) #(\d+)/i)?.[1]
+    if (!REMOTE) expect(caseId, seed ?? '').toBeTruthy()
 
     await context.clearCookies()
     await page.setViewportSize({ width: 1400, height: 900 })
@@ -87,8 +88,10 @@ test.describe('Klage demo - full auth', () => {
     await expect(page.getByText('Vælg den afgørelse, du vil klage over.')).toBeVisible()
     // Vue binds the radio value as a DOM property (no attribute), so find the index.
     const values = await page.locator('.form-group-radio input[type="radio"]').evaluateAll((els) => els.map((e) => (e as HTMLInputElement).value))
-    const idx = values.indexOf(String(caseId))
-    expect(idx, `case ${caseId} not in ${values.join(',')}`).toBeGreaterThanOrEqual(0)
+    // Without a seeded id (remote mode) take the preselected, appealable case.
+    const checked = await page.locator('.form-group-radio input[type="radio"]').evaluateAll((els) => els.findIndex((e) => (e as HTMLInputElement).checked))
+    const idx = caseId ? values.indexOf(String(caseId)) : checked
+    expect(idx, `case ${caseId ?? '(preselected)'} not in ${values.join(',')}`).toBeGreaterThanOrEqual(0)
     const option = page.locator('.form-group-radio').nth(idx)
     // Labelled, Danish-formatted hint; the fresh case is preselected.
     await expect(option.locator('.form-hint')).toHaveText(/^Afgørelse: afslag · Afgjort \d{1,2}\. [a-zæøå]+ \d{4} · Klagefrist \d{1,2}\. [a-zæøå]+ \d{4}$/)
@@ -124,11 +127,13 @@ test.describe('Klage demo - full auth', () => {
     await expect(page.getByRole('heading', { name: 'Klagen er registreret' })).toBeVisible()
     const receipt = page.getByTestId('demo-receipt')
     await expect(receipt).toContainText('Sagsnummer')
-    await expect(receipt.locator('dd').first()).toHaveText(String(caseId))
+    await expect(receipt.locator('dd').first()).toHaveText(caseId ? String(caseId) : /^\d+$/)
     await expect(receipt).toContainText('Påklaget')
     await expect(receipt).toContainText(/Klagefrist\s*\d{1,2}\. [a-zæøå]+ \d{4}/)
-    const status = execSync(`cd ../backend && ddev drush php:eval "echo \\Drupal::entityTypeManager()->getStorage('aabenforms_case')->load(${caseId})->get('status')->value;" 2>/dev/null`).toString().trim()
-    expect(status).toBe('paaklaget')
+    if (caseId) {
+      const status = drushValue(`php:eval "echo \\Drupal::entityTypeManager()->getStorage('aabenforms_case')->load(${caseId})->get('status')->value;"`)
+      expect(status).toBe('paaklaget')
+    }
     await scan(page)
     if (SCREENSHOT_DIR) await page.screenshot({ path: `${SCREENSHOT_DIR}/klage-step5.png`, fullPage: true })
   })

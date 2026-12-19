@@ -1,4 +1,4 @@
-import { execSync } from 'node:child_process'
+import { REMOTE, drush } from '../fixtures/backend'
 import { test, expect } from '../fixtures/test'
 import AxeBuilder from '@axe-core/playwright'
 import { expectSessionHiddenFromPage } from '../fixtures/session'
@@ -32,12 +32,11 @@ const SCREENSHOT_DIR = process.env.SCREENSHOT_DIR
 const WCAG_AA_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']
 const TITLE = 'Skoleskift med to forældre'
 const API_BASE = process.env.API_BASE || 'https://aabenforms.ddev.site'
-const BACKEND_DIR = process.env.BACKEND_DIR || '../backend'
 const LEADER_PASSWORD = process.env.E2E_SKOLELEDER_PASSWORD || 'test1234'
 
 /** Recent Digital Post subjects for a persona, via a drush-seeded session (DDEV only). */
 async function recentSubjects(request: any, persona: string): Promise<{ subject: string, created: number }[]> {
-  const out = execSync(`ddev drush aabenforms:seed-mitid-session ${persona} 2>&1`, { cwd: BACKEND_DIR }).toString()
+  const out = drush(`aabenforms:seed-mitid-session ${persona}`) ?? ''
   const sid = /Workflow id:\s*(\S+)/.exec(out)?.[1]
   expect(sid, out).toBeTruthy()
   const res = await request.get(`${API_BASE}/api/digital-post/recent?limit=5`, { headers: { Authorization: `Bearer ${sid}` }, ignoreHTTPSErrors: true })
@@ -260,8 +259,10 @@ test.describe('Skoleskift demo - full auth', () => {
     await scan(page)
     if (SCREENSHOT_DIR) await page.screenshot({ path: `${SCREENSHOT_DIR}/skoleskift-ending.png`, fullPage: true })
 
-    // Both parents' Digital Post holds the decision letter.
-    for (const persona of ['freja', 'lars']) {
+    // Both parents' Digital Post holds the decision letter (read through a
+    // drush-seeded session, so not in remote mode; Lars' inbox above is the
+    // visitor's view of the same letter).
+    for (const persona of REMOTE ? [] : ['freja', 'lars']) {
       const letters = await recentSubjects(page.request, persona)
       expect(letters.some((l) => l.subject === 'Afgørelse: skoleskift' && l.created >= decidedAt), `${persona}: ${JSON.stringify(letters)}`).toBeTruthy()
     }
