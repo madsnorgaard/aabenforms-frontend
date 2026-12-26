@@ -24,6 +24,11 @@ RUN pnpm run build
 # Stage 2: production runner
 FROM node:22-alpine AS runner
 
+# The server starts with plain node. npm is not needed here and brings
+# vulnerable packages of its own.
+RUN apk upgrade --no-cache \
+    && rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
+
 WORKDIR /app
 
 ENV NODE_ENV=production
